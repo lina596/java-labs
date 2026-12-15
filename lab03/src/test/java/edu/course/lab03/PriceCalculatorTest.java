@@ -14,7 +14,6 @@ class PriceCalculatorTest {
     @Test
     void testPercentDiscount() {
         PriceCalculator calc = new PriceCalculator(new PercentDiscount(20));
-        // Скидка 20% от 100 должна дать 80
         assertEquals(80.0, calc.calculate(100.0), 0.001);
     }
 
@@ -26,11 +25,9 @@ class PriceCalculatorTest {
 
     @Test
     void testPolicyReplacement() {
-        // Тест замены политики (главная цель лабы)
         DiscountPolicy noDisc = new NoDiscount();
         DiscountPolicy percentDisc = new PercentDiscount(10);
         
-        // Один и тот же товар (50.0), но с разными стратегиями скидок
         PriceCalculator calc1 = new PriceCalculator(noDisc);
         assertEquals(50.0, calc1.calculate(50.0), 0.001);
         

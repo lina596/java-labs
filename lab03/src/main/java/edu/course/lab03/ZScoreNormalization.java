@@ -5,7 +5,6 @@ public class ZScoreNormalization implements NormalizationStrategy {
     public double[] normalize(double[] values) {
         if (values.length == 0) return new double[0];
 
-        
         double sum = 0;
         for (double v : values) {
             sum += v;
@@ -20,7 +19,6 @@ public class ZScoreNormalization implements NormalizationStrategy {
         double stdDev = Math.sqrt(variance);
 
         double[] result = new double[values.length];
-        
         
         if (stdDev == 0) {
             for (int i = 0; i < values.length; i++) {
